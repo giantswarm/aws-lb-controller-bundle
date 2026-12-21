@@ -33,3 +33,16 @@ tests:
       - notMatchRegex:
           path: data.values
           pattern: chartName
+
+  - it: forwards kyvernoPolicyExceptions at the top level of the workload values
+    set:
+      kyvernoPolicyExceptions:
+        legacy:
+          enabled: false
+    asserts:
+      - matchRegex:
+          path: data.values
+          pattern: "(?m)^kyvernoPolicyExceptions:\\n  enabled: true\\n  legacy:\\n    enabled: false$"
+      - notMatchRegex:
+          path: data.values
+          pattern: "(?m)^ +kyvernoPolicyExceptions:"
